@@ -392,12 +392,12 @@ function loadLocal(){try{aplicarEstado(JSON.parse(localStorage.getItem(LS_KEY)||
 function novoIdCli(){let i;do{i=1001+Math.floor(Math.random()*9e8)}while(clientes.some(x=>x.id===i));return i}
 
 /* ---- sincronização com o Supabase (dados compartilhados entre os usuários) ---- */
-const SB_URL='https://upkkyvsgooakcwkvuwiv.supabase.co',SB_KEY_FIXA='',SB_TAB='crm_hotelaria',SB_ID='principal';
+const SB_URL='https://upkkyvsgooakcwkvuwiv.supabase.co',SB_KEY_FIXA='sb_publishable_5wsXg9e6K-JnspNm8xRfdQ_eeWkB3o9',SB_TAB='crm_hotelaria',SB_ID='principal';
 let SB_KEY=SB_KEY_FIXA;try{if(!SB_KEY)SB_KEY=(localStorage.getItem('karsten-sb-key')||'').trim()}catch(e){}
 let sbTs=null,sbTimer=null,sbBusy=false,sbDirty=false,sbQuiet=false;
 try{sbTs=localStorage.getItem('karsten-sb-ts')}catch(e){}
 const sbOn=()=>!!SB_KEY;
-const sbH=x=>Object.assign({apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},x||{});
+const sbH=x=>{const o={apikey:SB_KEY,'Content-Type':'application/json'};if(!/^sb_/.test(SB_KEY))o.Authorization='Bearer '+SB_KEY;return Object.assign(o,x||{})};
 const sbSame=(a,b)=>!!a&&!!b&&new Date(a).getTime()===new Date(b).getTime();
 function sbStat(t){const e=document.getElementById('sbst');if(e){e.textContent=t;e.style.cursor='pointer';e.title='Clique para configurar a sincronização';e.onclick=sbConfig}}
 function sbErro(e){const m=String(e&&e.message||e);
